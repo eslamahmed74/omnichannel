@@ -20,7 +20,7 @@ export abstract class SessionStore {
     userId: string;
     familyId: string;
     tokenHash: string;
-    expireIn: string;
+    expireIn: Date;
   }): Promise<void>;
 
   abstract findById(id: string): Promise<{
