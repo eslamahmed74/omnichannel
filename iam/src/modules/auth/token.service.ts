@@ -2,12 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { createHash, randomUUID } from 'crypto';
-import {
-  AccessPayload,
-  AuthUser,
-  RefreshPayload,
-  SessionStore,
-} from './types/type.js';
+import { AccessPayload, RefreshPayload, SessionStore } from './types/type.js';
+import { SessionService } from '../session/session.service.js';
 
 const sha256 = (v: string) => createHash('sha256').update(v).digest('hex');
 
@@ -16,7 +12,7 @@ export class TokenService {
   constructor(
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
-    private readonly sessionStore: SessionStore,
+    private readonly sessionSrv: SessionService,
   ) {}
 
   async issuePair(
@@ -46,7 +42,7 @@ export class TokenService {
       }),
     ]);
 
-    this.sessionStore.create({
+    this.sessionSrv.create({
       id: jti,
       userId: user.id,
       familyId,

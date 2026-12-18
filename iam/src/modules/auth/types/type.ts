@@ -1,3 +1,6 @@
+import { CreateSessionDto } from '../../session/dto/create-session.dto.js';
+import { Session } from '../../session/entities/session.entity.js';
+
 export interface AccessPayload {
   sub: string;
   roles: string[];
@@ -15,13 +18,7 @@ export interface AuthUser {
 }
 
 export abstract class SessionStore {
-  abstract create(s: {
-    id: string;
-    userId: string;
-    familyId: string;
-    tokenHash: string;
-    expireIn: Date;
-  }): Promise<void>;
+  abstract create(s: CreateSessionDto): Promise<Session>;
 
   abstract findById(id: string): Promise<{
     id: string;

@@ -4,15 +4,30 @@ import { UpdateSessionDto } from './dto/update-session.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Session } from './entities/session.entity.js';
 import { Repository } from 'typeorm';
+import { SessionStore } from '../auth/types/type.js';
 
 @Injectable()
-export class SessionService {
+export class SessionService extends SessionStore {
   constructor(
     @InjectRepository(Session) private readonly repo: Repository<Session>,
-  ) {}
+  ) {
+    super()
+  }
 
-  create(createSessionDto: CreateSessionDto) {
-    return 'This action adds a new session';
+  findById(id: string): Promise<{
+    id: string;
+    userId: string;
+    familyId: string;
+    tokenHash: string;
+    revokedAt: Date | null;
+    expiresAt: Date;
+  }> {
+    throw new Error('Method not implemented.');
+  }
+
+  async create(createSessionDto: CreateSessionDto) {
+    const session = this.repo.create(createSessionDto);
+    return this.repo.save(session);
   }
 
   findAll() {

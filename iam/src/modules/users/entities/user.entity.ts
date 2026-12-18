@@ -44,7 +44,7 @@ export class User {
   })
   status: UserStatus;
 
-  @Column('number')
+  @Column({ type: 'int' })
   maxConcurrentChats: number;
 
   @ManyToOne(() => Role, { onDelete: 'RESTRICT', nullable: false })

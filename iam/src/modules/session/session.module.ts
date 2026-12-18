@@ -5,8 +5,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Session } from './entities/session.entity.js';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Session])],
+  imports: [TypeOrmModule.forFeature([Session])],
   controllers: [SessionController],
+  exports: [SessionService],
   providers: [SessionService],
 })
 export class SessionModule {}

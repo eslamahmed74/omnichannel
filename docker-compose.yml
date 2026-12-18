@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: iam-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iam
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - iam_pgdata:/var/lib/postgresql
+    restart: no
+
+volumes:
+  iam_pgdata:
