@@ -1,5 +1,14 @@
-import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  Generated,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { Role } from '../../roles/entities/role.entity.js';
+import { Session } from '../../session/entities/session.entity.js';
 
 export enum UserStatus {
   REGISTERD = 'registerd',
@@ -47,6 +56,7 @@ export class User {
 
   @Column('text')
   imageUrl: string;
+
+  @OneToMany(() => Session, (session) => session.user)
+  sessions: Session[];
 }
-
-
